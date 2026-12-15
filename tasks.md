@@ -3,7 +3,7 @@
 ## Current to-do
 
 ### Zigbee
-- [ ] Pair the Bosch Room Thermostat II
+- [ ] Move the thermostat to the garden office and check its link quality (add a mains Zigbee router there if it's weak)
 - [ ] Deploy Home Assistant on waddle, once the devices are online
 - [ ] Set up heater control with failsafes
 - [ ] Mount the Zigbee dongle on a nearby wall (Blu Tack or a Velcro mount), so it's properly sited and not easily knocked out
@@ -151,6 +151,7 @@ Finished items from the current to-do, kept for reference. See docs/history.md f
 - [x] Pair the heater plug (power-on behaviour off)
 - [x] Update both plugs' firmware (the lab plug with the lab moved to another socket)
 - [x] Set and test the heater plug's inching failsafe (3599.5 seconds, mode `OFF`; see docs/zigbee.md)
+- [x] Pair the Bosch Room Thermostat II (BTH-RM, via its install code) and update its firmware
 
 ### Nutanix
 - [x] Restart the nova cluster

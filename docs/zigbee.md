@@ -10,8 +10,15 @@ Zigbee2MQTT's data folder (`/home/chris/docker/waddle/zigbee2mqtt` on waddle) ho
 |------|--------|---------|
 | `lab-plug` | Sonoff S60ZBTPG | Feeds the lab's multi-way adapter and monitors the lab's power use |
 | `garden-office-heater` | Sonoff S60ZBTPG | Switches the garden office's electric heater |
+| `garden-office-thermostat` | Bosch Room Thermostat II (BTH-RM, battery) | Measures the garden office's temperature and humidity, and will call for heat from the heater plug |
 
-Both plugs are on firmware 8451 (v2.1.3).
+Both plugs are on firmware 8451 (v2.1.3) and act as Zigbee routers. The thermostat is on firmware 34171536 (`0x02096a90`) and is an end device, so it relays nothing for other devices.
+
+## Pairing Bosch devices
+
+Bosch devices only join a network that already knows their install code, printed as a QR code on the device or its leaflet. Scan the QR code, add the text in Zigbee2MQTT under Settings → Tools → *Add install code* (or publish `{"value": "<code>"}` to `zigbee2mqtt/bridge/request/install_code/add`), then permit join and power the device up. A used device needs a factory reset first.
+
+Firmware updates to battery devices are slow, as the device only checks in occasionally: the thermostat's took about 47 minutes. Keep it near the dongle until an update finishes.
 
 ## Device settings
 
@@ -36,6 +43,12 @@ The inching setting is:
 ```
 
 To set it again (e.g. after re-pairing), publish that to `zigbee2mqtt/garden-office-heater/set`, or set it under the device's *Exposes* tab in Zigbee2MQTT. It is write-only: the plug cannot report its inching settings, so Zigbee2MQTT only shows what it last sent. The only way to confirm the setting is to watch the plug's behaviour.
+
+### garden-office-thermostat
+
+- Left at its defaults when paired: system mode `heat`, manual operation, setpoint 20.5 °C.
+- It only measures and reports demand (`running_state` is `heating` or `idle`); nothing links it to the heater plug yet. That is the heater control to-do in tasks.md.
+- Paired in the shed next to the dongle. Its link quality needs checking once it's moved to the garden office.
 
 ## Inching test results
 
