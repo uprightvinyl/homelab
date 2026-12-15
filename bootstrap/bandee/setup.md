@@ -53,7 +53,7 @@ With these steps done, you can now SSH to the switch on the correct IP address.
 
 The following steps will complete the remaining manual configuration of the switch. After this, the remaining switch configuration will be automated via Semaphore running on waddle.
 
-1. SSH to bandee `ssh admin@192.168.4.254`.
+1. SSH to bandee `ssh chris@192.168.4.254`.
 1. Configure hostname, VLAN 10, initial routing and an interface for waddle.
 
     ```

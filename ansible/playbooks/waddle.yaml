@@ -24,6 +24,12 @@
         key: "{{ lookup('file', playbook_dir + '/../files/semaphore_service_key.pub') }}"
         state: present
 
+    - name: Set waddle's own name in /etc/hosts #replaces the image's 'raspberrypi' entry, which stops sudo resolving the hostname
+      lineinfile:
+        path: /etc/hosts
+        regexp: '^127\.0\.1\.1\s'
+        line: "127.0.1.1\t{{ inventory_hostname }}.lab.uprightlab.com {{ inventory_hostname }}"
+
     - name: Read wifi radio state
       command: nmcli radio wifi
       register: wifi_radio

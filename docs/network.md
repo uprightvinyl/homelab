@@ -37,6 +37,7 @@
 | gi4  | Reserved (dede, re-add later) | - | - |
 | gi5-gi8 | Reserved for future compute hosts | - | - |
 | gi9  | meta | 20 | Access |
+| gi24 | coo (WAN) | 4 | Access |
 | gi25 | coo (LAN / edge NAT uplink) | 10 | Access |
 | gi26 | Eero uplink | 4 | Access |
 

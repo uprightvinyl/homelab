@@ -6,18 +6,18 @@ coo is a Ubiquiti EdgeRouter ERLite-3 and is the lab's edge NAT gateway. It sits
 
 ## Port roles
 
-- **eth0** — WAN. DHCP client on the Eero home network (192.168.4.0/22), connected via the spare port on the lab-end powerline adapter. The Eero reserves 192.168.4.253 for it.
+- **eth0** — WAN. DHCP client on the Eero home network (192.168.4.0/22), connected to bandee gi24 (VLAN 4 access port), which reaches the Eero through bandee's uplink on gi26. The Eero reserves 192.168.4.253 for it.
 - **eth1** — LAN. Static 10.0.10.2/24, connected to bandee gi25 (VLAN 10 access port).
 - **eth2** — spare, unconfigured.
 
 ## Prerequisites
 
-- bandee gi25 is configured as a VLAN 10 access port. This is managed by the bandee playbook (`ansible/inventory/host_vars/bandee/vars.yaml`).
+- bandee gi24 is configured as a VLAN 4 access port, and gi25 as a VLAN 10 access port. Both are managed by the bandee playbook (`ansible/inventory/host_vars/bandee/vars.yaml`).
 - bandee holds 10.0.10.1 on VLAN 10, and its default route points at coo once coo is built — see [Point bandee at coo](#point-bandee-at-coo).
 
 ## First time UI setup
 
-1. Connect eth1 to the home network (e.g. the spare powerline port). The factory default is for eth1 to be configured for DHCP.
+1. Connect eth1 to the home network (e.g. bandee gi24). The factory default is for eth1 to be configured for DHCP.
 1. Find the DHCP address given to the ERLite in the Eero app.
 1. Browse to `https://192.168.4.xxx` and log in with the default credentials `ubnt` / `ubnt`.
 1. Check the version on the dashboard and upgrade to the latest EdgeOS **e100 / EdgeMAX Lite** image (System > Upgrade, or `add system image <url>`). coo runs EdgeOS v3.0.1.
