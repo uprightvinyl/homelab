@@ -3,7 +3,6 @@
 ## Current to-do
 
 ### Zigbee
-- [ ] Set and test the heater plug's inching failsafe (priority: needed to turn the heater on remotely and reliably)
 - [ ] Pair the Bosch Room Thermostat II
 - [ ] Deploy Home Assistant on waddle, once the devices are online
 - [ ] Set up heater control with failsafes
@@ -151,6 +150,7 @@ Finished items from the current to-do, kept for reference. See docs/history.md f
 - [x] Pair the lab plug with the lab moved to another socket (power-on behaviour on, no low overload limits), and confirm its power readings
 - [x] Pair the heater plug (power-on behaviour off)
 - [x] Update both plugs' firmware (the lab plug with the lab moved to another socket)
+- [x] Set and test the heater plug's inching failsafe (3599.5 seconds, mode `OFF`; see docs/zigbee.md)
 
 ### Nutanix
 - [x] Restart the nova cluster
