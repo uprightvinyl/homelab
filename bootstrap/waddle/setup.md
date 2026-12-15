@@ -12,8 +12,8 @@
 
     ```
     rpi-imager --cli \
-    --cloudinit-userdata pi/waddle/user-data \
-    --cloudinit-networkconfig pi/waddle/network-config \
+    --cloudinit-userdata cloud-init/waddle/user-data \
+    --cloudinit-networkconfig cloud-init/waddle/network-config \
     *downloadurl* \
     *device*
     ```
@@ -22,8 +22,8 @@
 
     ```
     rpi-imager --cli \
-    --cloudinit-userdata pi/waddle/user-data \
-    --cloudinit-networkconfig pi/waddle/network-config \
+    --cloudinit-userdata cloud-init/waddle/user-data \
+    --cloudinit-networkconfig cloud-init/waddle/network-config \
     https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-04-21/2026-04-21-raspios-trixie-arm64-lite.img.xz \
     /dev/disk4
     ```
