@@ -14,14 +14,11 @@
 - [ ] Manage the cluster's and Prism Central's name and NTP servers as code (confirm the CLI, Ansible or Terraform options), replacing the GUI changes
 
 ### waddle
-- [ ] Run Configure waddle in Semaphore, to confirm today's wifi change is captured in code (expect the wifi task to report `ok`)
 - [ ] Set up a backup of waddle's SD card (including the Zigbee2MQTT data folder, which holds the network key)
-- [ ] Fix `sudo: unable to resolve host waddle`, likely a missing `127.0.1.1 waddle` line in `/etc/hosts`, via the waddle playbook
 - [ ] Tighten the permissions on Zigbee2MQTT's configuration.yaml, which any user on waddle can read
 - [ ] Pin the Semaphore image before ansible-core 2.23
 
 ### Network
-- [ ] Add bandee's gi24 (coo WAN, VLAN 4, set by hand) to bandee's vars and run Configure bandee; update the switch ports in docs/network.md, coo's cabling in its setup doc, and the `chris@` login in bandee's setup doc
 - [ ] Build the jump box and add its break-glass NAT rules
 
 ### Clean-up
@@ -162,6 +159,11 @@ Finished items from the current to-do, kept for reference. See docs/history.md f
 
 ### waddle
 - [x] Retire the wifi workaround (radio kept off by the playbook, wifi profile deleted)
+- [x] Run Configure waddle in Semaphore, to confirm the wifi change is captured in code
+- [x] Fix `sudo: unable to resolve host waddle` (the playbook now sets the `127.0.1.1` line in `/etc/hosts`)
+
+### Network
+- [x] Add bandee's gi24 (coo WAN, VLAN 4) to bandee's vars and run Configure bandee; update the network, coo and bandee docs
 
 ### Clean-up
 - [x] Remove tofu/opnsense (kept in git history)

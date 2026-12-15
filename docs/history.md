@@ -8,6 +8,8 @@
 - The Zigbee dongle hadn't been plugged back in after the move, so Zigbee2MQTT failed to start; it resumed its network once the dongle was reconnected. Mounting the dongle properly is now on the to-do list.
 - Retired waddle's wifi workaround. With coo providing the lab's internet, waddle's wifi was only adding a second default route, which it preferred. Turned the radio off, deleted the wifi profile (which held the home wifi password), and added a playbook task to keep the radio off. Pi-hole and the Cloudflare tunnel carried on working over eth0. Pi-hole's query history showed no home devices using it, so nothing on the home network depended on waddle's wifi address.
 - Corrected the startup steps: Prism Central's VM is named `NTNX-10-0-10-32-PCVM-1792152637` in AHV (`pc` is only its DNS name), and Prism Central now has its own step, as its cluster has to be started over SSH once the VM has booted.
+- Brought this morning's hand changes under Ansible. Added gi24 to bandee's access ports; the Semaphore run reported no changes, confirming the code matches the switch, and showed Semaphore can still reach bandee without waddle's wifi. Fixed waddle's `/etc/hosts`, which still named the host `raspberrypi` from the OS image and made every sudo command warn that it couldn't resolve `waddle`. The waddle run changed only that line, and the wifi task confirmed the radio was already off.
+- Reviewed the task list: moved finished items to a Completed section, and removed the OpenTofu OPNsense config, which coo replaced.
 
 ## November 2026
 
