@@ -31,11 +31,8 @@
 
 
 
-## Temporary Internet Access
+## Internet Access
 
-waddle won't have access to the internet, as the Eero has no return route to the lab. Before a NAT device is setup, enable wifi on waddle so it has access to the internet.
+waddle gets its internet access over eth0, via bandee and coo (the lab's edge NAT), so coo must be set up first; see [bootstrap/coo/setup.md](../coo/setup.md). Wifi is not used: the waddle playbook keeps the radio off, and waddle has no wifi profile.
 
-1. Check if the wifi interface is soft blocked using `rfkill list`
-1. If it is, run `sudo raspi-config nonint do_wifi_country AU`.
-1. Then run `sudo nmcli dev wifi connect "YourEeroSSID" password "YourWifiPassword"`
-1. Then check routes, and delete and recreate the wifi route with a lower metric than the ethernet route.
+Before coo existed, waddle used a temporary wifi connection to the Eero for internet access, as the Eero has no return route to the lab. This was retired in December 2026. With WARP disconnected, reach waddle from the home network through coo: `ssh -J chris@192.168.4.253 chris@10.0.10.10`.

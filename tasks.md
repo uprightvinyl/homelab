@@ -13,6 +13,7 @@
 - [ ] Pair the Bosch Room Thermostat II
 - [ ] Deploy Home Assistant on waddle, once the devices are online
 - [ ] Set up heater control with failsafes
+- [ ] Mount the Zigbee dongle on a nearby wall (Blu Tack or a Velcro mount), so it's properly sited and not easily knocked out
 
 ### Nutanix (in this order)
 - [ ] Review the Cloudflare routes and apps, and decide what to expose for Nutanix access
@@ -25,15 +26,16 @@
 - [ ] Set up a backup of waddle's SD card (including the Zigbee2MQTT data folder, which holds the network key)
 - [ ] Tighten the permissions on Zigbee2MQTT's configuration.yaml, which any user on waddle can read
 - [ ] Pin the Semaphore image before ansible-core 2.23
-- [ ] Decide whether to retire the wifi workaround
+- [x] Retire the wifi workaround (radio kept off by the playbook, wifi profile deleted)
 
 ### coo
 - [ ] Build the jump box and add its break-glass NAT rules
 - [ ] Tighten the power-off steps in docs/shutdown-startup.md
+- [ ] Add bandee's gi24 (coo WAN, VLAN 4, set by hand) to bandee's vars and run Configure bandee; update the switch ports in docs/network.md, coo's cabling in its setup doc, and the `chris@` login in bandee's setup doc
 
 ### Clean-up
 - [ ] Remove or archive tofu/opnsense
-- [ ] Fix the remaining Australian settings (meta cloud-init, Proxmox answer files, waddle wifi country)
+- [ ] Fix the remaining Australian settings (meta cloud-init, Proxmox answer files)
 
 ## Milestone 0 — Preparation
 
@@ -130,7 +132,7 @@ Build out full proxmox config (storage connectivity, DNS, NTP, virtual networks,
 **Cut over**
 - [ ] Point bandee default route at OPNsense LAN
 - [ ] Verify lab internet from a Proxmox node
-- [ ] Disable waddle wifi
+- [x] Disable waddle wifi (done in December 2026, with coo in place of OPNsense)
 
 ### Stage 3c - Proxmox post internet connectivity config
 - [ ] Switch to no-subscription repos + updates
@@ -147,7 +149,6 @@ Provision worker node pools on kirby and dede via CAPI. Aim to have a functionin
 ## Items to Scheduled
 
 - Deploy OPNSense for hide NAT out to the internet/eero network (Deploy VM with VLAN 4 and 10 attached)
-- Disabled wifi on waddle once OPNSense is in place.
 - Switch DNS host management to using the Ansible API or a collection, rather than being in the Docker Compose file which requires a restart of the container every time a DNS record is added.
 - Add manually configured switch config items to Ansible playbook.
 - Deploy PDM

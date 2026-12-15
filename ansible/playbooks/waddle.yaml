@@ -24,6 +24,16 @@
         key: "{{ lookup('file', playbook_dir + '/../files/semaphore_service_key.pub') }}"
         state: present
 
+    - name: Read wifi radio state
+      command: nmcli radio wifi
+      register: wifi_radio
+      changed_when: false
+      check_mode: false
+
+    - name: Keep the wifi radio off #the lab's internet is via coo; wifi was only a temporary workaround
+      command: nmcli radio wifi off
+      when: wifi_radio.stdout != 'disabled'
+
     - name: Install Docker prerequisites
       apt:
         name:

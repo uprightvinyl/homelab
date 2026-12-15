@@ -1,5 +1,14 @@
 # uprightlab — Build History
 
+## December 2026
+
+### Tuesday 15th
+
+- Moved the lab within the shed to make room for a home trainer, and re-cabled it to cut down on cables now it sits next to the powerline adapter. bandee's uplink (gi26, VLAN 4) now goes to the Eero's second port, and coo's WAN (eth0) moved from the powerline adapter to a new VLAN 4 access port on bandee, gi24, so a single cable connects the lab to the home network. gi24 was set by hand and will be added to Ansible next. coo kept its reserved address, and the lab's internet through coo was confirmed working.
+- The Zigbee dongle hadn't been plugged back in after the move, so Zigbee2MQTT failed to start; it resumed its network once the dongle was reconnected. Mounting the dongle properly is now on the to-do list.
+- Retired waddle's wifi workaround. With coo providing the lab's internet, waddle's wifi was only adding a second default route, which it preferred. Turned the radio off, deleted the wifi profile (which held the home wifi password), and added a playbook task to keep the radio off. Pi-hole and the Cloudflare tunnel carried on working over eth0. Pi-hole's query history showed no home devices using it, so nothing on the home network depended on waddle's wifi address.
+- Corrected the startup steps: Prism Central's VM is named `NTNX-10-0-10-32-PCVM-1792152637` in AHV (`pc` is only its DNS name), and Prism Central now has its own step, as its cluster has to be started over SSH once the VM has booted.
+
 ## November 2026
 
 ### Friday 27th
