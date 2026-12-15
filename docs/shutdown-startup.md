@@ -35,7 +35,7 @@ Steps to fully power the lab down and bring it back up — e.g. for relocation o
 0. **Eero** — power on and confirm it has internet (needed for coo's WAN, NTP upstream, and the Cloudflare tunnel).
 1. **bandee and coo** — power on first (network fabric and the lab's internet). Both boot from their saved config; no action needed.
 2. **rick** — power on (storage available before the nodes mount it).
-3. **waddle** — power on. Confirm it has internet; provides DNS, DHCP, NTP, Semaphore.
+3. **waddle** — power on. Confirm it has internet; provides DNS, DHCP, NTP, Semaphore. Check `docker ps` shows `zigbee2mqtt` running: if the Zigbee dongle wasn't plugged in at boot, the container stays `Exited` and won't retry. Plug the dongle in, check it appears in `ls /dev/serial/by-id/`, then run `docker start zigbee2mqtt`.
 4. **Proxmox nodes** (dede, when re-added) — power on; they mount `rick-nfs`.
 5. **meta** — power on.
 6. **nova01** — power on; the CVM starts on its own. After a few minutes, SSH to the CVM (`ssh nutanix@10.0.10.21`) and run `cluster start`. Once `cluster status` shows all services as `UP`, start Prism Central's VM. Its AHV name is `NTNX-10-0-10-32-PCVM-1792152637` (`pc` is only its DNS name); confirm with `acli vm.list` if unsure:

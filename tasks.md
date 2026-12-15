@@ -1,41 +1,33 @@
 # uprightlab — Tasks
 
-> Note: Lab Worked Paused due to relocation. Status prior to power down: OPNsense base interfaces done (VLAN-10 LAN untagged); cutover NOT done; OPNsense API/Ansible config pending; then AWS pivot.
+## Current to-do
 
-## Current to-do (November 2026)
-
-### Zigbee (waiting for the thermostat)
-- [x] Deploy Mosquitto and Zigbee2MQTT on waddle, using the Sonoff Dongle Lite MG21
-- [x] Pair the lab plug with the lab moved to another socket (power-on behaviour on, no low overload limits), and confirm its power readings
-- [x] Pair the heater plug (power-on behaviour off)
-- [ ] Set and test the heater plug's inching failsafe
-- [ ] Update the lab plug's firmware, with the lab moved to another socket
+### Zigbee
+- [ ] Set and test the heater plug's inching failsafe (priority: needed to turn the heater on remotely and reliably)
 - [ ] Pair the Bosch Room Thermostat II
 - [ ] Deploy Home Assistant on waddle, once the devices are online
 - [ ] Set up heater control with failsafes
 - [ ] Mount the Zigbee dongle on a nearby wall (Blu Tack or a Velcro mount), so it's properly sited and not easily knocked out
 
-### Nutanix (in this order)
+### Nutanix
 - [ ] Review the Cloudflare routes and apps, and decide what to expose for Nutanix access
-- [x] Restart the nova cluster
-- [x] Set the name and NTP servers to 10.0.10.10 in Prism Element and Prism Central (done in the GUI)
 - [ ] Manage the cluster's and Prism Central's name and NTP servers as code (confirm the CLI, Ansible or Terraform options), replacing the GUI changes
-- [x] Write nova01's shutdown and startup steps
 
 ### waddle
+- [ ] Run Configure waddle in Semaphore, to confirm today's wifi change is captured in code (expect the wifi task to report `ok`)
 - [ ] Set up a backup of waddle's SD card (including the Zigbee2MQTT data folder, which holds the network key)
+- [ ] Fix `sudo: unable to resolve host waddle`, likely a missing `127.0.1.1 waddle` line in `/etc/hosts`, via the waddle playbook
 - [ ] Tighten the permissions on Zigbee2MQTT's configuration.yaml, which any user on waddle can read
 - [ ] Pin the Semaphore image before ansible-core 2.23
-- [x] Retire the wifi workaround (radio kept off by the playbook, wifi profile deleted)
 
-### coo
-- [ ] Build the jump box and add its break-glass NAT rules
-- [ ] Tighten the power-off steps in docs/shutdown-startup.md
+### Network
 - [ ] Add bandee's gi24 (coo WAN, VLAN 4, set by hand) to bandee's vars and run Configure bandee; update the switch ports in docs/network.md, coo's cabling in its setup doc, and the `chris@` login in bandee's setup doc
+- [ ] Build the jump box and add its break-glass NAT rules
 
 ### Clean-up
-- [ ] Remove or archive tofu/opnsense
+- [ ] Delete the old OPNsense VM from dede when it's re-added (by hand in Proxmox, as the OpenTofu state is gone)
 - [ ] Fix the remaining Australian settings (meta cloud-init, Proxmox answer files)
+- [ ] Revisit the milestones and "Items to Scheduled" below, which predate coo, Nutanix and kirby's retirement (e.g. Milestone 3 is built around OPNsense)
 
 ## Milestone 0 — Preparation
 
@@ -152,3 +144,24 @@ Provision worker node pools on kirby and dede via CAPI. Aim to have a functionin
 - Switch DNS host management to using the Ansible API or a collection, rather than being in the Docker Compose file which requires a restart of the container every time a DNS record is added.
 - Add manually configured switch config items to Ansible playbook.
 - Deploy PDM
+
+## Completed
+
+Finished items from the current to-do, kept for reference. See docs/history.md for the detail.
+
+### Zigbee
+- [x] Deploy Mosquitto and Zigbee2MQTT on waddle, using the Sonoff Dongle Lite MG21
+- [x] Pair the lab plug with the lab moved to another socket (power-on behaviour on, no low overload limits), and confirm its power readings
+- [x] Pair the heater plug (power-on behaviour off)
+- [x] Update both plugs' firmware (the lab plug with the lab moved to another socket)
+
+### Nutanix
+- [x] Restart the nova cluster
+- [x] Set the name and NTP servers to 10.0.10.10 in Prism Element and Prism Central (done in the GUI)
+- [x] Write nova01's shutdown and startup steps
+
+### waddle
+- [x] Retire the wifi workaround (radio kept off by the playbook, wifi profile deleted)
+
+### Clean-up
+- [x] Remove tofu/opnsense (kept in git history)
