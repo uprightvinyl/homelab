@@ -49,6 +49,7 @@ To set it again (e.g. after re-pairing), publish that to `zigbee2mqtt/garden-off
 - Left at its defaults when paired: system mode `heat`, manual operation, setpoint 20.5 °C.
 - It only measures and reports demand (`running_state` is `heating` or `idle`); nothing links it to the heater plug yet. That is the heater control to-do in tasks.md.
 - Paired in the shed next to the dongle. Its link quality needs checking once it's moved to the garden office.
+- Its firmware, 34171536 (`0x02096a90`), is Bosch's v0.2.9, which Zigbee2MQTT's device page warns causes excessive battery drain. The update also installed a new bootloader, so rolling back isn't an option. Its battery was at 90 % (6.2 V) when it was paired; watch the battery level, and update again when Bosch's fix reaches Zigbee2MQTT's OTA index. Check a device's known issues on its Zigbee2MQTT page before updating its firmware.
 
 ## Inching test results
 
