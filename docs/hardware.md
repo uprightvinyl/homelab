@@ -20,7 +20,7 @@
 - Hostname: rick.lab.uprightlab.com
 - Role: shared storage, NFS exports
 - CPU: Intel Celeron J1800 (2 cores)
-- RAM: 1GB DDR3L
+- RAM: 8GB DDR3L (upgraded from the original 1GB)
 - Storage: 2 x 2TB Western Digital WD20EFRX-68EUZN0
 - Network: 2 x Gigabit Ethernet
 
