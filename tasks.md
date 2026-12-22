@@ -12,14 +12,19 @@
 ### Nutanix
 - [ ] Review the Cloudflare routes and apps, and decide what to expose for Nutanix access
 - [ ] Manage the cluster's and Prism Central's name and NTP servers as code (confirm the CLI, Ansible or Terraform options), replacing the GUI changes
+- [ ] Narrow the `tofu` service account's role from Prism Admin to what OpenTofu actually needs
+- [ ] Rotate the `tofu` service account's API key before it expires (see tofu/README.md)
+- [ ] Set up lab-wide certificates (rick's QNAP certificate expired in March 2026, and Prism Central uses Nutanix's self-signed one), then remove `insecure = true` from the OpenTofu backend and provider
 
 ### waddle
 - [ ] Set up a backup of waddle's SD card (including the Zigbee2MQTT data folder, which holds the network key)
 - [ ] Tighten the permissions on Zigbee2MQTT's configuration.yaml, which any user on waddle can read
 - [ ] Pin the Semaphore image before ansible-core 2.23
+- [ ] Deploy OpenBao on waddle once the SD card backup is in place (Raft storage with snapshots to rick, unseal keys in 1Password), then use it for lab certificates (PKI), OpenTofu state encryption (Transit) and, once NKP is running, Flux's secrets (External Secrets Operator); see docs/decisions.md
 
 ### Network
 - [ ] Build the jump box and add its break-glass NAT rules
+- [ ] Move the Mac's SSH keys into 1Password (personal keys served by its SSH agent, Semaphore's keys stored only); test bandee's ssh-rsa first, point ansible.cfg at `id_ed25519.pub`, then remove the private key files
 
 ### Clean-up
 - [ ] Delete the old OPNsense VM from dede when it's re-added (by hand in Proxmox, as the OpenTofu state is gone)
@@ -158,6 +163,8 @@ Finished items from the current to-do, kept for reference. See docs/history.md f
 - [x] Restart the nova cluster
 - [x] Set the name and NTP servers to 10.0.10.10 in Prism Element and Prism Central (done in the GUI)
 - [x] Write nova01's shutdown and startup steps
+- [x] Set up OpenTofu for Prism Central: encrypted state in a QuObjects bucket on rick, and the `tofu` service account created from `tofu/nova-bootstrap`
+- [x] Manage the AHV subnets with OpenTofu: import `vlan10-mgmt`, and create `vlan20-k8s` and `vlan30-workloads` with IP pools
 
 ### waddle
 - [x] Retire the wifi workaround (radio kept off by the playbook, wifi profile deleted)

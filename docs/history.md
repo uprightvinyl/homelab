@@ -2,6 +2,13 @@
 
 ## December 2026
 
+### Tuesday 22nd
+
+- Started managing Prism Central with OpenTofu, beginning with the AHV subnets. Planning over the previous few days settled on keeping state in a new `uprightlab-tofu` bucket on rick, using QNAP's QuObjects S3 service (versioning on, keeping 50 versions, no object lock), with OpenTofu encrypting the state itself. Changes are applied by hand from the Mac for now; Flux with the Tofu Controller can take over once NKP is running, using the same state. Secrets come from 1Password through the 1Password CLI (`op run`), now in the Brewfile. OpenBao was considered as a more cloud-native secrets store and added to the to-do list as a later addition rather than a replacement.
+- The first `tofu init` showed rick's S3 endpoint working, and the first plan showed QuObjects supports OpenTofu's lock file, so no separate locking service is needed. rick's HTTPS certificate is QNAP's default and expired in March, so certificate checks are skipped for now.
+- Created a `tofu` service account in Prism Central from a separate bootstrap folder that runs as admin, using a reusable module so NKP's accounts can follow the same pattern. The first apply created the account but Prism Central rejected its authorization policy, because the description contained brackets; with a comma instead, the policy was created and a second plan showed no changes. The account's API key was created by hand and stored in 1Password.
+- Imported the hand-made `vlan10-mgmt` subnet, which Prism Central runs on, by generating its configuration from the live subnet and trimming it until the plan showed only the import. It's VLAN 0 in Nutanix terms, as VLAN 10 is untagged on nova01's trunk. Then created `vlan20-k8s` and `vlan30-workloads` with Nutanix-managed pools (`.100–.199`), handing out waddle for DNS. The NTP option was dropped after the next plan kept trying to add it: basic AHV IP pools don't store it.
+
 ### Tuesday 15th
 
 - Moved the lab within the shed to make room for a home trainer, and re-cabled it to cut down on cables now it sits next to the powerline adapter. bandee's uplink (gi26, VLAN 4) now goes to the Eero's second port, and coo's WAN (eth0) moved from the powerline adapter to a new VLAN 4 access port on bandee, gi24, so a single cable connects the lab to the home network. gi24 was set by hand and will be added to Ansible next. coo kept its reserved address, and the lab's internet through coo was confirmed working.

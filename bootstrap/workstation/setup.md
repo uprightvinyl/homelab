@@ -19,6 +19,8 @@ This file documents manual setup steps required on the MacBook workstation that 
         PubkeyAcceptedAlgorithms +ssh-rsa
     ```
 
+- Turn on 1Password → Settings → Developer → *Integrate with 1Password CLI*, so `op run` can read secrets with Touch ID approval (used for OpenTofu's credentials). Test with `op vault list`.
+
 - for access from the Eero network (192.168.4.0/22) during initial setup, we'll need a static route in place for waddle. Note, when Cloudflare is used, this route will automatically get overwritten.
 
     ```

@@ -117,6 +117,16 @@ A Nutanix node gives its CVM direct access to the storage disks by PCI passthrou
 
 The consequence for disk selection: on a Nutanix node, the CVM and data disks must each be ≥200 GB **and** passthrough-friendly — a Samsung/WD-controller NVMe, or a SATA SSD (which the CVM gets as a plain virtio disk, no passthrough). An NVMe that can't pass through can only serve as AHV boot. nova01's final layout is therefore Samsung 970 EVO Plus 1 TB (CVM), Intel DC S3510 120 GB (boot) and Crucial MX500 1 TB (data). The P1 was relocated to kirby, where Proxmox uses it directly (no passthrough) and it works fine — Proxmox is immune to this class of problem because it never passes disk controllers through to VMs for its own storage.
 
+### Prism Central managed with OpenTofu, state on rick
+
+Prism Central's configuration (starting with subnets, then VMs) is managed with OpenTofu and the `nutanix/nutanix` provider, using its v4 API resources. Ansible stays responsible for configuring inside the VMs.
+
+State is kept in an S3 bucket (`uprightlab-tofu`) on rick, served by QNAP's QuObjects, rather than on the Mac — the earlier OPNsense project lost its local state and its VM had to be cleaned up by hand. The bucket keeps 50 previous versions of each state file, OpenTofu encrypts the state and plan files itself before they leave the Mac (a passphrase held in 1Password), and OpenTofu's S3 lock file prevents two runs overlapping. QuObjects still uses QNAP's expired self-signed certificate, so the backend skips certificate checks for now; lab-wide certificates are on the to-do list.
+
+The code is split into two folders with separate state. `tofu/nova-bootstrap` runs as Prism Central's admin and manages only the `tofu` service account and its authorization policy; `tofu/nova` runs as that service account, using an API key, and manages everything else. Code shouldn't manage the identity it runs as: a bad change could remove its own access mid-run, and destroying the main folder must not delete its own account. The service account comes from a reusable module (`tofu/modules/prism-service-account`), so NKP's accounts can be added the same way. The API key is created by hand in Prism Central and stored in 1Password, so it never appears in state.
+
+Changes are applied by hand from the Mac for now. Once NKP is running, the plan is to apply through Flux with the Tofu Controller, which can use the same folders and the same state on rick. The foundation layer (the subnets, and the cluster's own VMs) should stay outside the cluster it supports.
+
 ## Security
 
 The general rule of storing encrypted creds in GitHub has come down to whether they could be used to access my homelab remotely, and therefore possibly my home network as well. If its just a cred that is used only for something within the lab, such as a local password, then I'm comfortable storing it encrypted in GitHub. If it is something that can be used externally, it stays out of GitHub, is injected when needed, and is stored in 1Password.
@@ -139,6 +149,12 @@ Vault files are split by how the credential could be used, following the securit
 
 - **`secrets.yaml` — committed (encrypted).** Holds only *in-lab* credentials that are useless without local access to the lab (for example the Pi-hole and Semaphore admin passwords). They are stored AES-256 encrypted in the repo. This is acceptable because they cannot be used to reach the lab or home network from outside, and the vault passphrase is long, high-entropy and held only in 1Password. No private keys or externally-usable secrets are placed in this file.
 - **`secrets-external.yaml` — excluded from the repo.** Holds anything that could be used from *outside* the lab (for example the Cloudflare Tunnel token). It is git-ignored, stored in 1Password, and injected at run time (locally, or via Semaphore's environment).
+
+### 1Password as the root of trust, OpenBao later for machine secrets
+
+1Password holds every credential a person uses, and is the root of trust for everything else: the Ansible Vault passphrase, externally-usable secrets, and later OpenBao's unseal keys and root token. Tools on the Mac read from it at run time with the 1Password CLI (`op run`), which injects secrets as environment variables for a single command, so they are never written to disk; files such as OpenTofu's `.env.op` hold only `op://` references and can be committed.
+
+OpenBao (the open-source fork of HashiCorp Vault) was considered as a more cloud-native replacement, and is planned as an addition rather than a replacement. It would provide secrets to automation (External Secrets Operator for Flux once NKP is running), a lab certificate authority through its PKI engine, and OpenTofu state encryption through its Transit engine. It is deferred because it needs an always-on host that is up before everything else (waddle, whose SD card isn't backed up yet), it starts sealed after every restart unless auto-unseal is set up, and it still needs 1Password to hold its unseal keys. Nothing built now depends on 1Password specifically: OpenTofu's providers read environment variables, so only the way those are supplied changes.
 
 ### Personal and Service Keys
 

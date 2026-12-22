@@ -18,7 +18,7 @@
 
 ### rick — QNAP TS-251
 - Hostname: rick.lab.uprightlab.com
-- Role: shared storage, NFS exports
+- Role: shared storage, NFS exports, S3 object storage (QuObjects) for OpenTofu state
 - CPU: Intel Celeron J1800 (2 cores)
 - RAM: 8GB DDR3L (upgraded from the original 1GB)
 - Storage: 2 x 2TB Western Digital WD20EFRX-68EUZN0

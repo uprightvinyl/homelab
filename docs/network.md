@@ -9,6 +9,18 @@
 | 20 | Kubernetes | `10.0.20.0/24` | K8s nodes and pod traffic |
 | 30 | Workloads | `10.0.30.0/24` | General purpose VMs |
 
+## AHV Subnets
+
+The nova cluster's VM networks, managed with OpenTofu in `tofu/nova/subnets.tf`. All are VLAN subnets on AHV's default virtual switch, vs0 (bridge br0), whose uplink is nova01's trunk on bandee gi3.
+
+| Subnet | VLAN | `network_id` | IP management | Pool | Gateway |
+|--------|------|--------------|---------------|------|---------|
+| `vlan10-mgmt` | 10 | 0 (untagged, the trunk's native VLAN) | None: static addresses only | — | `10.0.10.1` |
+| `vlan20-k8s` | 20 | 20 | Nutanix-managed | `10.0.20.100–199` | `10.0.20.1` |
+| `vlan30-workloads` | 30 | 30 | Nutanix-managed | `10.0.30.100–199` | `10.0.30.1` |
+
+On the Nutanix-managed subnets, AHV answers DHCP for its own VMs (so it doesn't clash with anything else on the VLAN), handing out an address from the pool with waddle (`10.0.10.10`) as DNS server and `lab.uprightlab.com` as the domain. Addresses `.2–.99` are left for static use. Basic AHV IP pools can't hand out an NTP server, so VMs get waddle as their time source through cloud-init or Ansible instead.
+
 ## IP Addressing
 
 | Host | VLAN | Subnet | IP |
