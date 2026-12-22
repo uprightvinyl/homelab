@@ -36,7 +36,7 @@ Saving the plan with `-out` means the apply does exactly what was reviewed. Plan
 
 ## The tofu service account's API key
 
-The key is created by hand, so it never appears in state: Prism Central → Admin Center → IAM Identities → Service Accounts → tofu → Manage Keys → Add Keys. Copy it straight into 1Password as "Prism Central - tofu api key" (Prism Central only shows it once). To rotate it, add a new key, update the 1Password item, check a `tofu plan` in `nova/`, then delete the old key.
+The key is created by hand, so it never appears in state: Prism Central → Admin Center → IAM Identities → Service Accounts → tofu → Manage Keys → Add Keys. Copy it straight into 1Password as "Prism Central - tofu api key" (Prism Central only shows it once). The current key expires on 30 November 2027, deliberately clear of the holidays; it can be extended for a year in Prism Central, or rotated. To rotate it, add a new key, update the 1Password item, check a `tofu plan` in `nova/`, then delete the old key.
 
 ## Gotchas
 

@@ -13,7 +13,7 @@
 - [ ] Review the Cloudflare routes and apps, and decide what to expose for Nutanix access
 - [ ] Manage the cluster's and Prism Central's name and NTP servers as code (confirm the CLI, Ansible or Terraform options), replacing the GUI changes
 - [ ] Narrow the `tofu` service account's role from Prism Admin to what OpenTofu actually needs
-- [ ] Rotate the `tofu` service account's API key before it expires (see tofu/README.md)
+- [ ] Extend or rotate the `tofu` service account's API key before it expires on 30 November 2027, keeping the expiry away from the holidays (see tofu/README.md)
 - [ ] Set up lab-wide certificates (rick's QNAP certificate expired in March 2026, and Prism Central uses Nutanix's self-signed one), then remove `insecure = true` from the OpenTofu backend and provider
 
 ### waddle
