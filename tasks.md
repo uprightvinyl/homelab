@@ -29,6 +29,7 @@
 ### Clean-up
 - [ ] Delete the old OPNsense VM from dede when it's re-added (by hand in Proxmox, as the OpenTofu state is gone)
 - [ ] Fix the remaining Australian settings (meta cloud-init, Proxmox answer files)
+- [ ] Decide on the `ubuntu-26.04.1-desktop-amd64.iso` image in Prism Central, added for a desktop jump box that's no longer planned: delete it, or import it into OpenTofu with its public Ubuntu URL
 - [ ] Revisit the milestones and "Items to Scheduled" below, which predate coo, Nutanix and kirby's retirement (e.g. Milestone 3 is built around OPNsense)
 
 ## Milestone 0 — Preparation
@@ -165,6 +166,7 @@ Finished items from the current to-do, kept for reference. See docs/history.md f
 - [x] Write nova01's shutdown and startup steps
 - [x] Set up OpenTofu for Prism Central: encrypted state in a QuObjects bucket on rick, and the `tofu` service account created from `tofu/nova-bootstrap`
 - [x] Manage the AHV subnets with OpenTofu: import `vlan10-mgmt`, and create `vlan20-k8s` and `vlan30-workloads` with IP pools
+- [x] Import the NKP v2.19.1 node image into OpenTofu (`tofu/nova/images.tf`)
 
 ### waddle
 - [x] Retire the wifi workaround (radio kept off by the playbook, wifi profile deleted)
