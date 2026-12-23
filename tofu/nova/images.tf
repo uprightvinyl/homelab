@@ -21,3 +21,30 @@ resource "nutanix_images_v2" "nkp_ubuntu_2204" {
     prevent_destroy = true # a 30 GiB portal download to replace
   }
 }
+
+# Ubuntu 24.04 LTS server cloud image, for general-purpose VMs (bastion, later Harbor).
+# Uses a dated release URL so the source never changes under us. To update, add a new
+# resource with the new date, move VMs across, then remove the old one.
+# Checksum from https://cloud-images.ubuntu.com/releases/noble/release-20261213/SHA256SUMS
+
+resource "nutanix_images_v2" "ubuntu_2404_20261213" {
+  name                     = "ubuntu-24.04-server-cloudimg-amd64-20261213"
+  description              = "Ubuntu 24.04 LTS cloud image, release 20261213"
+  type                     = "DISK_IMAGE"
+  cluster_location_ext_ids = [local.nova_cluster_id]
+
+  source {
+    url_source {
+      url = "https://cloud-images.ubuntu.com/releases/noble/release-20261213/ubuntu-24.04-server-cloudimg-amd64.img"
+    }
+  }
+
+  checksum {
+    hex_digest  = "ce8aacfc51dca2628edf87901336f21d0443bb9961d8523e727f33d76c2c77e2"
+    object_type = "sha256"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
