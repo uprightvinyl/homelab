@@ -2,6 +2,14 @@
 
 ## December 2026
 
+### Wednesday 23rd
+
+- Settled how NKP will be installed: air-gapped, pulling from an external Harbor registry, to mimic a typical customer setup. Harbor will have a Let's Encrypt certificate, issued through a Cloudflare DNS challenge so nothing needs exposing to the internet, rather than one from an internal CA that would need running and trusting everywhere.
+- Added the Ubuntu 24.04 server cloud image to Prism Central with OpenTofu, for general-purpose VMs. It's the first image built from a public, dated URL with a checksum, so it can be recreated from code.
+- Gave meta a new purpose. It was going to be the Kubernetes control plane, which NKP on nova replaces. It will become an always-on host for Claude Code, as running it remotely from a MacBook that's often asleep was unreliable, and will be tried as the NKP bastion, although it has fewer cores than Nutanix asks for. As a laptop it runs independently of the hosts being rebuilt.
+- Decided to rebuild dede as a single-node Nutanix CE cluster rather than bring it back on Proxmox, so both hypervisors are managed from the same Prism Central. Harbor will be its first job. Opened it up and confirmed the M.2 2242 slot is free, then ordered a 128GB M.2 SATA SSD for AHV boot and a 1TB 2.5" SATA SSD for data; the Samsung 980 will be the CVM disk. Corrected its CPU in the hardware inventory and added its drive slots.
+- Checking bandee's config showed both of its accounts' passwords were due to expire on 31 December. Reset them and turned off password ageing, which is now in the bandee playbook.
+
 ### Tuesday 22nd
 
 - Started managing Prism Central with OpenTofu, beginning with the AHV subnets. Planning over the previous few days settled on keeping state in a new `uprightlab-tofu` bucket on rick, using QNAP's QuObjects S3 service (versioning on, keeping 50 versions, no object lock), with OpenTofu encrypting the state itself. Changes are applied by hand from the Mac for now; Flux with the Tofu Controller can take over once NKP is running, using the same state. Secrets come from 1Password through the 1Password CLI (`op run`), now in the Brewfile. OpenBao was considered as a more cloud-native secrets store and added to the to-do list as a later addition rather than a replacement.

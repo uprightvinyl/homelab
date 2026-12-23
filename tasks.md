@@ -18,9 +18,11 @@
 - [ ] Rebuild dede as a single-node Nutanix CE 2.1 cluster, registered to Prism Central
   - [x] Open it and confirm the M.2 2242 (B key) slot is present and free
   - [ ] Test-boot the CE 2.1 installer to see whether the i225 NIC is detected; if not, repeat the driver workaround from the earlier CE install and document it
-  - [ ] Buy an M.2 2242 SATA SSD (B+M key, 64–128GB) for AHV boot and a 1TB 2.5" SATA SSD (7mm) for the cold tier; the Samsung 980 stays as the CVM disk
+  - [x] Order the drives: Integral 128GB M.2 2242 SATA and Integral V Series S 1TB 2.5" SATA (due by 27 December)
+  - [ ] Check for anything worth keeping on the current Proxmox install, as installing CE wipes it
+  - [ ] Fit the drives: the 128GB M.2 2242 for AHV boot and the 1TB 2.5" (replacing the Micron) for the cold tier; the Samsung 980 stays as the CVM disk
   - [ ] Update the NUC's BIOS, install CE and register the cluster to Prism Central
-  - [ ] Move the bastion, devbox and Harbor VMs onto it
+  - [ ] Run Harbor on it, and the NKP bastion too if meta turns out to be too slow
 
 ### waddle
 - [ ] Set up a backup of waddle's SD card (including the Zigbee2MQTT data folder, which holds the network key)
@@ -36,8 +38,6 @@
   - [ ] Update the docs for its new role (it's no longer the Kubernetes control plane)
 
 ### Network
-- [ ] Change bandee's `chris` and `semaphore` passwords before they expire on 31 December 2026, and check whether the enable password is due too (its new value also goes in the Ansible vault)
-- [ ] Turn off password ageing on bandee (`passwords aging 0`) through its playbook, as the passwords are unique and kept in 1Password, and routine access uses SSH keys
 - [ ] Build the jump box and add its break-glass NAT rules
 - [ ] Move the Mac's SSH keys into 1Password (personal keys served by its SSH agent, Semaphore's keys stored only); test bandee's ssh-rsa first, point ansible.cfg at `id_ed25519.pub`, then remove the private key files
 
@@ -190,6 +190,8 @@ Finished items from the current to-do, kept for reference. See docs/history.md f
 
 ### Network
 - [x] Add bandee's gi24 (coo WAN, VLAN 4) to bandee's vars and run Configure bandee; update the network, coo and bandee docs
+- [x] Change bandee's `chris` and `semaphore` passwords before they expired on 31 December 2026
+- [x] Turn off password ageing on bandee (`passwords aging 0`), as the passwords are unique and kept in 1Password, and routine access uses SSH keys
 
 ### Clean-up
 - [x] Remove tofu/opnsense (kept in git history)
