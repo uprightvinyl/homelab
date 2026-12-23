@@ -152,6 +152,23 @@
       changed_when: true
       notify: Save running config
 
+    - name: Read password settings
+      community.ciscosmb.command:
+        commands: show passwords configuration
+      register: password_state
+      changed_when: false
+
+    # Passwords are unique and kept in 1Password, and an expired one could lock out automation
+    - name: Turn off password ageing
+      community.ciscosmb.command:
+        commands:
+          - configure terminal
+          - passwords aging 0
+          - end
+      when: password_state.stdout[0] is search('aging is enabled')
+      changed_when: true
+      notify: Save running config
+
   handlers:
     - name: Save running config
       community.ciscosmb.command:
