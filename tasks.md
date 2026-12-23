@@ -15,6 +15,12 @@
 - [ ] Narrow the `tofu` service account's role from Prism Admin to what OpenTofu actually needs
 - [ ] Extend or rotate the `tofu` service account's API key before it expires on 30 November 2027, keeping the expiry away from the holidays (see tofu/README.md)
 - [ ] Set up lab-wide certificates (rick's QNAP certificate expired in March 2026, and Prism Central uses Nutanix's self-signed one), then remove `insecure = true` from the OpenTofu backend and provider
+- [ ] Rebuild dede as a single-node Nutanix CE 2.1 cluster, registered to Prism Central
+  - [x] Open it and confirm the M.2 2242 (B key) slot is present and free
+  - [ ] Test-boot the CE 2.1 installer to see whether the i225 NIC is detected; if not, repeat the driver workaround from the earlier CE install and document it
+  - [ ] Buy an M.2 2242 SATA SSD (B+M key, 64–128GB) for AHV boot and a 1TB 2.5" SATA SSD (7mm) for the cold tier; the Samsung 980 stays as the CVM disk
+  - [ ] Update the NUC's BIOS, install CE and register the cluster to Prism Central
+  - [ ] Move the bastion, devbox and Harbor VMs onto it
 
 ### waddle
 - [ ] Set up a backup of waddle's SD card (including the Zigbee2MQTT data folder, which holds the network key)
@@ -22,7 +28,16 @@
 - [ ] Pin the Semaphore image before ansible-core 2.23
 - [ ] Deploy OpenBao on waddle once the SD card backup is in place (Raft storage with snapshots to rick, unseal keys in 1Password), then use it for lab certificates (PKI), OpenTofu state encryption (Transit) and, once NKP is running, Flux's secrets (External Secrets Operator); see docs/decisions.md
 
+### meta
+- [ ] Repurpose meta as the always-on Claude Code host, and try it as the NKP bastion (fall back to a VM if it's too slow)
+  - [ ] Check its battery for swelling, then power it on and check its health and disk space
+  - [ ] Move it to VLAN 10 as `10.0.10.12`: meta's own IP first, then bandee gi9, then the Pi-hole record
+  - [ ] Install Claude Code, tmux and Docker 27.4.0
+  - [ ] Update the docs for its new role (it's no longer the Kubernetes control plane)
+
 ### Network
+- [ ] Change bandee's `chris` and `semaphore` passwords before they expire on 31 December 2026, and check whether the enable password is due too (its new value also goes in the Ansible vault)
+- [ ] Turn off password ageing on bandee (`passwords aging 0`) through its playbook, as the passwords are unique and kept in 1Password, and routine access uses SSH keys
 - [ ] Build the jump box and add its break-glass NAT rules
 - [ ] Move the Mac's SSH keys into 1Password (personal keys served by its SSH agent, Semaphore's keys stored only); test bandee's ssh-rsa first, point ansible.cfg at `id_ed25519.pub`, then remove the private key files
 

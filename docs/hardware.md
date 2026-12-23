@@ -11,9 +11,10 @@
 ### dede — Intel NUC 11 Pro (NUC11TNHi5)
 - Hostname: dede.lab.uprightlab.com
 - Role: Proxmox node
-- CPU: Intel Core i5-1135G7 @ 2.40GHz (8 cores)
-- RAM: 64GB DDR4 SO-DIMM
-- Storage: 250GB Samsung 980 NVMe, 256GB Micron 1300 Series 2.5" SATA SSD
+- CPU: Intel Core i5-1135G7 @ 2.40GHz (4 cores, 8 threads)
+- RAM: 64GB DDR4 SO-DIMM (2 x 32GB G.Skill Ripjaws 2666MHz, F4-2666C18D-64GRS; both slots used)
+- Storage: 250GB Samsung 980 M.2 NVMe (MZ-V8V250), 256GB Micron 1300 2.5" SATA SSD (MTFDDAK256TDL)
+- Drive slots: M.2 2280 M key (NVMe only, holds the 980), M.2 2242 B key (SATA or PCIe x1, free, screw fitted), 2.5" SATA bay (up to 7mm high, holds the Micron)
 - Network: Intel i225-LM 2.5GbE, Wi-Fi 6
 
 ### rick — QNAP TS-251
