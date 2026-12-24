@@ -25,7 +25,7 @@
         key: "{{ lookup('file', playbook_dir + '/../files/semaphore_service_key.pub') }}"
         state: present
 
-    # --- Host reliability: keep this control plane up and reachable ---
+    # --- Host reliability: keep this always-on host up and reachable ---
     - name: Keep meta running with the lid closed
       copy:
         dest: /etc/systemd/logind.conf.d/99-lid.conf
@@ -45,7 +45,7 @@
         backup: true
       notify: Update GRUB
 
-    - name: Never let the control plane suspend or hibernate
+    - name: Never let meta suspend or hibernate
       systemd:
         name: "{{ item }}"
         masked: true
@@ -69,6 +69,25 @@
           NTP=10.0.10.10
         mode: '0644'
       notify: Restart timesyncd
+
+    # --- Base system ---
+    - name: Set the UK time zone
+      community.general.timezone:
+        name: Europe/London
+
+    # Ubuntu's installer only gives root 100GB of the 512GB disk
+    - name: Extend the root volume to fill the disk
+      community.general.lvol:
+        vg: ubuntu-vg
+        lv: ubuntu-lv
+        size: +100%FREE
+        resizefs: true
+
+    - name: Install disk health tools
+      apt:
+        name: smartmontools
+        state: present
+        update_cache: true
 
   handlers:
     - name: Restart systemd-logind
