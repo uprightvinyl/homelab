@@ -89,6 +89,40 @@
         state: present
         update_cache: true
 
+    # --- Network ---
+    # cloud-init is disabled after the install, so it won't overwrite this file
+    - name: Configure the static address
+      copy:
+        dest: /etc/netplan/50-cloud-init.yaml
+        content: |
+          # Managed by Ansible (playbooks/meta.yaml)
+          network:
+            version: 2
+            ethernets:
+              usb-lan:
+                match:
+                  name: "en*"
+                dhcp4: false
+                addresses:
+                  - 10.0.10.12/24
+                routes:
+                  - to: default
+                    via: 10.0.10.1
+                nameservers:
+                  addresses:
+                    - 10.0.10.10
+                  search:
+                    - lab.uprightlab.com
+        owner: root
+        mode: '0600'
+        backup: true
+      register: meta_network
+      notify: Apply network config
+
+    - name: Check the network config is valid
+      command: netplan generate
+      when: meta_network is changed
+
   handlers:
     - name: Restart systemd-logind
       systemd:
@@ -102,3 +136,9 @@
       systemd:
         name: systemd-timesyncd
         state: restarted
+
+    # Delayed, so the play finishes before a changed address drops the connection
+    - name: Apply network config
+      command: >-
+        systemd-run --collect --on-active=10
+        --timer-property=AccuracySec=1s netplan apply

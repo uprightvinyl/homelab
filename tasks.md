@@ -23,6 +23,7 @@
   - [ ] Fit the drives: the 128GB M.2 2242 for AHV boot and the 1TB 2.5" (replacing the Micron) for the cold tier; the Samsung 980 stays as the CVM disk
   - [ ] Update the NUC's BIOS, install CE and register the cluster to Prism Central
   - [ ] Run Harbor on it, and the NKP bastion too if meta turns out to be too slow
+- [ ] Once NKP is running, use its observability stack to monitor the lab hosts (node and SMART exporters on meta and waddle, SNMP for bandee, coo and rick), with alerts sent to a phone and a separate check on waddle that NKP itself is up; check which parts the licence tier includes first
 
 ### waddle
 - [ ] Set up a backup of waddle's SD card (including the Zigbee2MQTT data folder, which holds the network key)
