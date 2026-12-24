@@ -4,15 +4,30 @@ meta is a Dell XPS 13 9350 running Ubuntu Server 24.04 LTS on bare metal, to act
 
 ## BIOS Configuration
 
-meta (Dell XPS 13 9350) ships with the SATA controller in **RAID On** mode (Intel RST), and the Ubuntu installer cannot see the internal SSD through it — the installer reports "no disks discovered". Switch it to AHCI before installing:
+Power on and hit `F2` to enter BIOS setup. The names below are typical of Dell's BIOS from this period, so the menus on meta may differ slightly.
 
-1. Power on and hit `F2` to enter BIOS setup.
-1. Under **System Configuration** (or Storage), find **SATA Operation**.
-1. Change it from **RAID On** to **AHCI**.
+Required:
+
+1. **Date and time** (General): set to UTC.
+1. **SATA Operation** (System Configuration): change from **RAID On** to **AHCI**. meta ships in RAID On mode (Intel RST), which hides the internal SSD from Linux. This is safe here (switching to AHCI would break an existing Windows install, but meta only runs Ubuntu), and it doesn't erase the disk.
 1. If a **VMD** (Volume Management Device) option is present, disable it.
-1. Save and exit.
 
-This exposes the SSD to the installer. It's safe here (switching to AHCI would break an existing Windows install, but the disk is being wiped anyway). Boot the installer via the `F12` one-time boot menu.
+Recommended for an always-on host, where the option exists:
+
+1. **Wake on AC** (Power Management > AC Behavior): enable, so meta starts when mains power returns.
+1. **Primary Battery Charge Configuration** (Power Management): set to **Primarily AC Use**, to reduce wear on a battery that's always on charge.
+1. **Virtualization** and **VT for Direct I/O** (Virtualization Support): leave enabled.
+
+Save and exit. Sleep and lid behaviour are handled in Ubuntu by the Ansible playbook, so they need no BIOS changes.
+
+### If the BIOS settings are lost
+
+If meta is left without power for a long time, the battery that keeps its BIOS settings can run flat, and SATA Operation returns to RAID On. The signs are a date and time warning at power on, then either:
+
+- Ubuntu stops at an `(initramfs)` prompt with `/dev/mapper/ubuntu--vg-ubuntu--lv does not exist`, or
+- the Ubuntu installer reports "no disks discovered".
+
+Go through the settings above again. There's no need to reinstall: the data is still on the disk.
 
 ## Image Setup
 
