@@ -19,7 +19,7 @@ all:
           ansible_user: "{{ vault_coo_semaphore_user }}"
           ansible_command_timeout: 60   # save is slow on the ERLite-3
         meta:
-          ansible_host: 10.0.20.10
+          ansible_host: 10.0.10.12
       children:
         proxmox:
           hosts:

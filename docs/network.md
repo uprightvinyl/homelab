@@ -31,12 +31,12 @@ On the Nutanix-managed subnets, AHV answers DHCP for its own VMs (so it doesn't 
 | coo (WAN, Eero reservation) | 4 | `192.168.4.0/22` | `192.168.4.253` |
 | waddle | 10 | `10.0.10.0/24` | `10.0.10.10` |
 | dede (to be re-added) | 10 | `10.0.10.0/24` | `10.0.10.11` |
+| meta | 10 | `10.0.10.0/24` | `10.0.10.12` |
 | nova01 (ahv) — `NTNX-1db48058-A` | 10 | `10.0.10.0/24` | `10.0.10.20` |
 | nova01 (cvm) — `NTNX-1db48058-A-CVM` | 10 | `10.0.10.0/24` | `10.0.10.21` |
 | nova cluster VIP (Prism Element) | 10 | `10.0.10.0/24` | `10.0.10.30` |
 | nova iSCSI data services | 10 | `10.0.10.0/24` | `10.0.10.31` |
 | pc (Prism Central) | 10 | `10.0.10.0/24` | `10.0.10.32` |
-| meta | 20 | `10.0.20.0/24` | `10.0.20.10` |
 | rick | 4 | `192.168.4.0/22` | `192.168.4.20` |
 
 ## Switch Ports
@@ -48,7 +48,7 @@ On the Nutanix-managed subnets, AHV answers DHCP for its own VMs (so it doesn't 
 | gi3  | nova01 | 4, 10, 20, 30 | Trunk |
 | gi4  | Reserved (dede, re-add later) | - | - |
 | gi5-gi8 | Reserved for future compute hosts | - | - |
-| gi9  | meta | 20 | Access |
+| gi9  | meta | 10 | Access |
 | gi24 | coo (WAN) | 4 | Access |
 | gi25 | coo (LAN / edge NAT uplink) | 10 | Access |
 | gi26 | Eero uplink | 4 | Access |

@@ -26,10 +26,10 @@ autoinstall:
           name: "en*"
         dhcp4: false
         addresses:
-          - 10.0.20.10/24
+          - 10.0.10.12/24
         routes:
           - to: default
-            via: 10.0.20.1
+            via: 10.0.10.1
         nameservers:
           addresses:
             - 10.0.10.10

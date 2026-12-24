@@ -131,6 +131,6 @@ coo's WAN firewall is not enabled. coo sits behind the Eero's own NAT, so its WA
 | From | Command | Shows |
 |------|---------|-------|
 | coo | `ping 10.0.10.1`, `ping 10.0.10.10` | LAN side is up |
-| coo | `ping 10.0.20.10` | Static route to VLAN 20 via bandee works |
+| coo | `ping 10.0.20.1` | Static route to VLAN 20 via bandee works |
 | bandee | `show ip route` | Default route is via `10.0.10.2` |
 | waddle or the nova01 CVM | `ping 1.1.1.1`, then `ping bbc.co.uk` | Outbound NAT and DNS work |

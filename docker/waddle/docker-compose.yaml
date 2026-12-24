@@ -25,7 +25,7 @@ services:
         address=/nova01.lab.uprightlab.com/10.0.10.20;
         address=/nova.lab.uprightlab.com/10.0.10.30;
         address=/pc.lab.uprightlab.com/10.0.10.32;
-        address=/meta.lab.uprightlab.com/10.0.20.10;
+        address=/meta.lab.uprightlab.com/10.0.10.12;
         address=/bandee.lab.uprightlab.com/192.168.4.254;
         address=/rick.lab.uprightlab.com/192.168.4.20
       FTLCONF_ntp_ipv4_active: 'true'

@@ -63,19 +63,19 @@ The autoinstall config is supplied on a second USB using cloud-init's NoCloud da
 
 ## Install
 
-1. Connect meta to switch port gi9 (access VLAN 20) via the USB Ethernet adapter. Count ports left to right.
+1. Connect meta to switch port gi9 (access VLAN 10) via the USB Ethernet adapter. Count ports left to right.
 
 1. Insert both USB sticks (installer and CIDATA) and power on, pressing F12 for the Dell one-time boot menu. Select the installer USB.
 
 1. At the GRUB menu, press `e` to edit the boot entry. Append `autoinstall` to the end of the line beginning `linux`, then press Ctrl-X (or F10) to boot. This tells the installer to proceed without the interactive "this will erase the disk" confirmation, using the config from the CIDATA USB.
 
-1. The install runs unattended — it partitions the disk (guided LVM), configures the static network on VLAN 20, installs the OpenSSH server and the `chris` user, then reboots.
+1. The install runs unattended — it partitions the disk (guided LVM), configures the static network on VLAN 10, installs the OpenSSH server and the `chris` user, then reboots.
 
 1. Remove the installer USB during the reboot so the machine boots from its internal disk rather than re-running the installer.
 
 ## Validation
 
-Note: meta is on VLAN 20 (`10.0.20.0/24`). To reach it from the MacBook, confirm the Cloudflare WARP split-tunnel profile includes the `10.0.20.0/24` network.
+Note: meta is on VLAN 10 at `10.0.10.12`. To reach it from the MacBook, confirm the Cloudflare WARP split-tunnel profile includes the `10.0.10.0/24` network.
 
 1. Confirm meta is reachable. The DNS record already exists in Pi-hole.
 

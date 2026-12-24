@@ -21,7 +21,7 @@ resource "nutanix_subnet_v2" "vlan10_mgmt" {
 
 # Kubernetes (VLAN 20) and workloads (VLAN 30): tagged on the trunk, with Nutanix-managed IP
 # address pools. AHV hands out .100–.199 to VMs on these subnets; .2–.99 stay free for static
-# addresses (meta is 10.0.20.10) and the gateway (.1) is bandee.
+# addresses and the gateway (.1) is bandee.
 # Each subnet is keyed by its name in state, so renaming a key recreates that subnet (use a moved block).
 locals {
   managed_subnets = {
